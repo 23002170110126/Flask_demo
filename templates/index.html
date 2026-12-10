@@ -6,9 +6,23 @@
   <title>Hello World</title>
 </head>
 <body>
-  <h1>Hello, {{name}} </h1>
-  <p>Welcome to the Flask application!</p>
-  <p>Course: {{course}}</p>
-  <p>City: {{city}}</p>
+    <!-- Welcome! This comment shown in browser when the page is loaded -->
+     {# This is a Jinja2 comment, it will not be rendered in the HTML #}
+    <h1>Hello, {{name}} </h1>
+    <p>Welcome to the Flask application!</p>
+    <p>Courses: {{courses}}</p>
+    <p>City: {{city}}</p>
+    <p>{{10+20}}</p>
+    <p>First Name: {{"Welcome "+first_name | lower}}  {{last_name | upper}}</p>
+    <p>{{"mohit kumar" | title}}</p>
+    <p>{{"mohit kumar" | capitalize}}</p>
+    <p>Number of courses: {{courses|length}}</p>
+    <ul>
+    {% for course in courses %}
+        <li>{{course}}</li>
+    {% endfor %}
+    </ul>
+    
+
 </body>
 </html>

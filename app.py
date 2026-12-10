@@ -57,9 +57,12 @@ def search():
 @app.route("/html")
 def html():
     name = "Ram"
-    course = "AI"
+    courses = ["AI","Python","Java","Html"]
     city ="ah"
-    return render_template("index.html",name=name, course=course, city=city)
+    first_name = "Ram"
+    last_name = "Sharma"
+
+    return render_template("index.html",name=name, courses=courses, city=city, first_name=first_name, last_name=last_name)
 
 if __name__ == '__main__':
     app.run(debug=True)
