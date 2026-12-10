@@ -1,4 +1,4 @@
-from flask import Flask
+from flask import Flask, request
 from uuid import UUID
 # uuid : unique name identifier for resources
 
@@ -45,6 +45,14 @@ def file_path(file_path):
 @app.route("/uuid/<uuid:uid>")
 def uuid_route(uid):
     return f"UUID page for {uid}"
+
+# handle query parameters
+@app.route("/search")
+def search():
+    # Get the 'name' query parameter from the URL, default to "Guest" if not provided
+    name = request.args.get("name","Guest")
+    course = request.args.get("course","Unknown")
+    return f"{name} is learning {course}"
 
 if __name__ == '__main__':
     app.run(debug=True)
