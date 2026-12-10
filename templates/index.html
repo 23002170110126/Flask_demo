@@ -38,8 +38,14 @@
 
     <ul>
     {% for course in courses %}
-        <li>{{course}}</li>
+        <li> {{loop.index }} {{course}}</li>
     {% endfor %}
-    </ul>N
+    </ul>
+
+    {% for key,value in student.items() %}
+    <li>{{value}}</li>
+    {% endfor %}
+
+
 </body>
 </html>
