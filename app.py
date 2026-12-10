@@ -74,7 +74,18 @@ def html():
         "marks": marks
     }
     return render_template("index.html",name=name, courses=courses, city=city, first_name=first_name, last_name=last_name, is_login_in=is_login_in, marks=marks,student = student )
+
+@app.route("/html2")
+def html2():
+    return render_template("index2.html")
+
+@app.route("/about2")
+def about_html():
     
+    return render_template("about.html")
+
+
+
 if __name__ == '__main__':
     app.run(debug=True)
 
