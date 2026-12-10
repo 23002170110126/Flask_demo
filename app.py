@@ -1,4 +1,4 @@
-from flask import Flask, request
+from flask import Flask, request, render_template
 from uuid import UUID
 # uuid : unique name identifier for resources
 
@@ -53,6 +53,13 @@ def search():
     name = request.args.get("name","Guest")
     course = request.args.get("course","Unknown")
     return f"{name} is learning {course}"
+
+@app.route("/html")
+def html():
+    name = "Ram"
+    course = "AI"
+    city ="ah"
+    return render_template("index.html",name=name, course=course, city=city)
 
 if __name__ == '__main__':
     app.run(debug=True)
