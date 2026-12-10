@@ -1,5 +1,8 @@
 {% extends "base2.html" %}
 {% block content %}
 <h1>Hello, Index2</h1>
+<button onclick="myFunction()">Click Me</button>
+
+<img src="{{url_for('static',filename='images/logo.png')}}" alt="Logo">
 <p>Welcome to the Index2.html file!</p>
 {% endblock %}
