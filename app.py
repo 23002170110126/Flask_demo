@@ -1,4 +1,7 @@
 from flask import Flask
+from uuid import UUID
+# uuid : unique name identifier for resources
+
 app =Flask(__name__)
 
 @app.route('/')
@@ -18,12 +21,33 @@ def users():
 def user(name):
     return f"User page for {name}"
 
+# Integer dynamic route example
+@app.route("/user/<int:id>")
+def user_by_id(id):
+    return f"User page for ID {id}"
+
 # dynamic route example with multiple parameters
 @app.route("/student/<name>/<course>")
 def student(name,course):
     return f"Student page for {name} enrolled in {course}"
 
+# Float dynamic route example
+@app.route("/price/<float:score>")
+def price(score):
+    return f"price page for score {score}"
+
+
+# Path dynamic route example
+@app.route("/url/<path:file_path>")
+def file_path(file_path):
+    return f"File path is {file_path}"
+
+@app.route("/uuid/<uuid:uid>")
+def uuid_route(uid):
+    return f"UUID page for {uid}"
+
 if __name__ == '__main__':
     app.run(debug=True)
 
     # debug mode enables auto refresh automatically on code changes 
+    
