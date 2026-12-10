@@ -61,9 +61,10 @@ def html():
     city ="ah"
     first_name = "Ram"
     last_name = "Sharma"
-
-    return render_template("index.html",name=name, courses=courses, city=city, first_name=first_name, last_name=last_name)
-
+    is_login_in =False
+    marks = 75
+    return render_template("index.html",name=name, courses=courses, city=city, first_name=first_name, last_name=last_name, is_login_in=is_login_in, marks=marks )
+    
 if __name__ == '__main__':
     app.run(debug=True)
 

@@ -17,12 +17,29 @@
     <p>{{"mohit kumar" | title}}</p>
     <p>{{"mohit kumar" | capitalize}}</p>
     <p>Number of courses: {{courses|length}}</p>
+
+    {% if is_login_in %}
+    <p>Welcom back !</p>
+    {%else %}
+    <p>Please log in.</p>
+    {% endif %}
+
+
+    {% if marks >= 90 %}
+    <h2>Grade A</h2>
+    {% elif marks >= 75 %}
+    <h2>Grade B</h2>
+    {% elif marks >= 60 %}
+    <h2>Grade C</h2>
+    {% else %}
+    <h2>Grade F</h2>
+    {% endif %}
+
+
     <ul>
     {% for course in courses %}
         <li>{{course}}</li>
     {% endfor %}
-    </ul>
-    
-
+    </ul>N
 </body>
 </html>
