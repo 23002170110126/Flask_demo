@@ -1,4 +1,4 @@
-from flask import Flask, request, render_template
+from flask import Flask, redirect, request, render_template, url_for
 from uuid import UUID
 # uuid : unique name identifier for resources
 
@@ -84,6 +84,37 @@ def about_html():
     
     return render_template("about.html")
 
+@app.route("/contact", methods=["GET", "POST"])
+def contact():
+    username = ""
+    email = ""
+    message = ""
+    age=0
+    if request.method == "POST":
+        username= request.form.get("username","").strip()
+        email = request.form.get("email","").strip()
+        message = request.form.get("message","").strip()
+        age= request.form.get("age","").strip()
+        # return f"Received message from {username} ({email}): {message}"
+
+        if not username or not email or not message or not age:
+            return "All fields are required"
+
+        if not age.isdigit():
+            return "Age must be a number"
+        age = int(age)
+        return redirect(url_for("success"))
+    
+    return render_template("contact.html",name=username,email=email,message=message,age=age)
+
+@app.route("/success")
+def success():
+    return "Form submitted successfully"
+
+@app.route("/searching")
+def searching():
+    query = request.args.get("query","")
+    return f"Search results for query: {query}"
 
 
 if __name__ == '__main__':

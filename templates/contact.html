@@ -1,0 +1,32 @@
+{% extends "base2.html" %}
+{% block content %}
+<h2>Contact Us</h2>
+<form action="/contact" method="POST">
+    <div>
+        <label for="username">Name:</label>
+        <input type="text" id="username" name="username">
+    </div>
+    <div>
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email">
+    </div>
+    <div>
+        <label for="message">Message:</label>
+        <textarea id="message" name="message"></textarea>
+    </div>
+    <div>
+        <label for="age">Age:</label>
+        <input type="text" id="age" name="age">
+    </div>
+    
+    <div>
+    <button type="submit">Submit</button>
+    </div>
+</form>
+<div>
+    <p>Name: {{ name }}</p>
+    <p>Email: {{ email }}</p>
+    <p>Message: {{ message }}</p>
+    <p>Age: {{ age }}</p>
+</div>
+{% endblock %}
