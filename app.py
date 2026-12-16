@@ -1,12 +1,38 @@
-from flask import Flask, redirect, request, render_template, url_for
+from flask import Flask, redirect, request, render_template, session, url_for,flash, session
 from uuid import UUID
+import os
+from dotenv import load_dotenv
+load_dotenv()
 # uuid : unique name identifier for resources
 
 app =Flask(__name__)
 
+app.secret_key = os.environ.get("FLASK_SECRET_KEY", )
+
+
+@app.route("/login")
+def login():
+    session['username'] = "MyUser"
+    return "Login successful"
+
+
+@app.route("/dashboard")
+def dashboard():
+    username = session.get('username')
+    if not username:
+        return "Please login first "
+    return f"Welcome to the dashboard, {username}"
+
+@app.route("/logout")
+def logout():
+    username = session.pop("username",None)
+    if not username:
+        return "No user was logged in"
+    return "Logout successful"
 @app.route('/')
 def hello():
-    return "Hello, from Flask"
+    app_name = os.environ.get("FLASK_APP_NAME", "My Flask App")
+    return f"Hello, from {app_name}"
 
 @app.route('/about')
 def about():
@@ -103,7 +129,8 @@ def contact():
         if not age.isdigit():
             return "Age must be a number"
         age = int(age)
-        return redirect(url_for("success"))
+        flash("Registration successful !")
+        # return redirect(url_for("success"))
     
     return render_template("contact.html",name=username,email=email,message=message,age=age)
 
